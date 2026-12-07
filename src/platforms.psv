@@ -43,9 +43,20 @@ beaglebone-green-wireless|armv7/ti/beaglebone-green-wireless|microSD|am33x|ext4|
 chiliboard|armv7/ti/chiliboard|microSD|chiliboard|ext4-legacy|2048|0|am33x||
 pandaboard|armv7/ti/pandaboard|SD|armv7|ext4|2048|0|omap|omap/boot/pandaboard|
 zedboard|armv7/xilinx/zedboard|SD|zedboard|fat|8192|50|copy||Set the ZedBoard boot-mode jumpers and configure sdboot at the U-Boot console using the board guide.
+pine64|armv8/allwinner/pine64|microSD|aarch64|ext4|4096|0|sunxi|allwinner/boot/pine64|
 odroid-c2|armv8/amlogic/odroid-c2|microSD or eMMC via adapter|odroid-c2|ext4-legacy|2048|0|fuse||
+odroid-n2|armv8/amlogic/odroid-n2|microSD or eMMC via adapter|aarch64|ext4|4096|0|odroid-n2|amlogic/boot/odroid-n2|Move the boot selector to MMC.
+juno|armv8/arm/juno|USB|aarch64|esp|2048|512|juno||Follow the board guide to update UEFI firmware and put the UEFI Shell first in the boot order.
 raspberry-pi-3|armv8/broadcom/raspberry-pi-3|microSD|rpi-armv7|fat|2048|1024|pi||
+raspberry-pi-4|armv8/broadcom/raspberry-pi-4|microSD|rpi-armv7|fat|2048|1024|pi||
+raspberry-pi-zero-2|armv8/broadcom/raspberry-pi-zero-2|microSD|rpi-armv7|fat|2048|1024|pi||
+espressobin|armv8/marvell/espressobin|microSD|espressobin|ext4-legacy|2048|0|espressobin||Import /boot/uEnv.txt and save the environment at the board U-Boot console.
+macchiatobin|armv8/marvell/macchiatobin|microSD|aarch64|ext4|8192|0|macchiatobin|mvebu/boot/macchiatobin|Set the board switches or jumpers to boot from SD as directed on the board page.
 acer-chromebook-r13|armv8/mediatek/acer-chromebook-r13|microSD or USB|oak|chromeos|8192|32|chromeos||Enable ChromeOS Developer Mode and external boot using the board guide, then press Ctrl-U to boot the prepared media.
+dragonboard-410c|armv8/qualcomm/dragonboard-410c|microSD|dragonboard410c|ext4|2048|0|dragonboard||The card requires the Arch Linux ARM bootloader in onboard eMMC. Use --flash-fastboot SERIAL with the board in fastboot mode, or follow the board guide to flash it.
 asus-chromebook-flip-c101pa|armv8/rockchip/asus-chromebook-flip-c101pa|microSD or USB|gru|chromeos|8192|32|chromeos||Enable ChromeOS Developer Mode and external boot using the board guide, then press Ctrl-U to boot the prepared media.
+odroid-m1|armv8/rockchip/odroid-m1|microSD or eMMC via adapter|aarch64|ext4|32768|0|odroid-m1|rockchip/boot/odroid-m1|Hold Recovery while applying power to boot from the card. See the guide for the optional SPI update.
+rock64|armv8/rockchip/rock64|microSD|aarch64|ext4|32768|0|rock64|rockchip/boot/rock64|
 samsung-chromebook-plus|armv8/rockchip/samsung-chromebook-plus|microSD or USB|aarch64-chromebook|chromeos|8192|32|chromeos||Enable ChromeOS Developer Mode and external boot using the board guide, then press Ctrl-U to boot the prepared media.
+generic|armv8/generic|mounted AArch64 root filesystem|aarch64|directory|0|0|none||
 raspberry-pi|armv6/raspberry-pi|microSD|rpi|fat|2048|100|pi||Legacy ARMv6 profile. Supply an existing Arch Linux ARM archive in the cache.
