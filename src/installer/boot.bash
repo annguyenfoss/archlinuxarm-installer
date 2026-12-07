@@ -83,6 +83,15 @@ install_boot() {
             dd if="$source/xuboot.img" of="$disk" bs=512 skip=1 seek=1 conv=notrunc,fsync status=none
             copy_boot_partition copy
             ;;
+        boundary) install_boot_file "$boot_path/boot.scr" boot.scr ;;
+        udoo|wandboard)
+            flash_at "$source/SPL" 1024 70656
+            flash_at "$source/u-boot.img" 70656
+            if [[ $hook = wandboard ]]; then install_boot_file "$boot_path/boot.scr" boot.scr; fi
+            ;;
+        imx-emmc) flash_at "$source/u-boot.imx" 1024 ;;
+        usb-armory) flash_at "$root/boot/$boot_path" 1024 ;;
+        copy) copy_boot_partition copy ;;
         *) die "Unknown boot setup $hook" ;;
     esac
 }
