@@ -1,0 +1,32 @@
+a10-olinuxino-lime|armv7/allwinner/a10-olinuxino-lime|microSD|armv7|ext4|2048|0|sunxi|sunxi/boot/a10-olinuxino-lime|
+a20-olinuxino-lime|armv7/allwinner/a20-olinuxino-lime|microSD|armv7|ext4|2048|0|sunxi|sunxi/boot/a20-olinuxino-lime|
+a20-olinuxino-lime2|armv7/allwinner/a20-olinuxino-lime2|microSD|armv7|ext4|2048|0|sunxi|sunxi/boot/a20-olinuxino-lime2|
+a20-olinuxino-micro|armv7/allwinner/a20-olinuxino-micro|microSD|armv7|ext4|2048|0|sunxi|sunxi/boot/a20-olinuxino-micro|
+cubieboard|armv7/allwinner/cubieboard|microSD|armv7|ext4|2048|0|sunxi|sunxi/boot/cubieboard|
+cubieboard-2|armv7/allwinner/cubieboard-2|microSD|armv7|ext4|2048|0|sunxi|sunxi/boot/cubieboard2|
+cubietruck|armv7/allwinner/cubietruck|microSD|armv7|ext4|2048|0|sunxi|sunxi/boot/cubietruck|
+pcduino3|armv7/allwinner/pcduino3|microSD|armv7|ext4|2048|0|sunxi|sunxi/boot/pcduino3|
+odroid-c1|armv7/amlogic/odroid-c1|microSD or eMMC via adapter|odroid-c1|ext4-legacy|2048|0|fuse||
+raspberry-pi-2|armv7/broadcom/raspberry-pi-2|microSD|rpi-armv7|fat|2048|1024|pi||
+cubox-i|armv7/freescale/cubox-i|microSD|imx6-cubox|ext4|2048|0|cubox||
+clearfog|armv7/marvell/clearfog|microSD|clearfog|ext4-legacy|2048|0|clearfog||
+odroid-hc1|armv7/samsung/odroid-hc1|microSD|odroid-xu3|ext4|4096|0|fuse||
+odroid-hc2|armv7/samsung/odroid-hc2|microSD|odroid-xu3|ext4|4096|0|fuse||
+odroid-u2|armv7/samsung/odroid-u2|microSD or eMMC via adapter|odroid|ext4|4096|0|fuse||For eMMC, follow the board guide for flashing the protected boot area after booting via the adapter.
+odroid-u3|armv7/samsung/odroid-u3|microSD or eMMC via adapter|odroid|ext4|4096|0|fuse||For eMMC, follow the board guide for flashing the protected boot area after booting via the adapter.
+odroid-x|armv7/samsung/odroid-x|SD or eMMC via adapter|odroid-x|ext4|4096|0|fuse||Set the boot switches for the chosen media. Follow the board guide for eMMC boot-area flashing.
+odroid-x2|armv7/samsung/odroid-x2|SD or eMMC via adapter|odroid|ext4|4096|0|fuse||Set the boot switches for the chosen media. Follow the board guide for eMMC boot-area flashing.
+odroid-xu|armv7/samsung/odroid-xu|microSD|odroid-xu|fat|4096|100|xuboot|exynos|Set the boot switches for SD (left down, right up).
+odroid-xu3|armv7/samsung/odroid-xu3|microSD or eMMC via adapter|odroid-xu3|ext4|4096|0|fuse||Set the boot switches for the chosen media. Follow the board guide for eMMC boot-area flashing.
+odroid-xu4|armv7/samsung/odroid-xu4|microSD or eMMC via adapter|odroid-xu3|ext4|4096|0|fuse||Set the boot switch beside HDMI for the chosen media. Follow the board guide for eMMC boot-area flashing.
+beagleboard|armv7/ti/beagleboard|SD|armv7|fat16|63|100|beagleboard|omap/boot/beagleboard|
+beagleboard-xm|armv7/ti/beagleboard-xm|microSD|armv7|fat16|63|100|beagleboard|omap/boot/beagleboard|
+beaglebone|armv7/ti/beaglebone|microSD|am33x|ext4|2048|0|am33x||
+beaglebone-black|armv7/ti/beaglebone-black|microSD|am33x|ext4|2048|0|am33x||Hold the SD boot button while applying power as directed on the board page.
+beaglebone-black-wireless|armv7/ti/beaglebone-black-wireless|microSD|am33x|ext4|2048|0|am33x||Hold the SD boot button while applying power as directed on the board page.
+beaglebone-green|armv7/ti/beaglebone-green|microSD|am33x|ext4|2048|0|am33x||Hold the SD boot button while applying power as directed on the board page.
+beaglebone-green-wireless|armv7/ti/beaglebone-green-wireless|microSD|am33x|ext4|2048|0|am33x||Hold the SD boot button while applying power as directed on the board page.
+pandaboard|armv7/ti/pandaboard|SD|armv7|ext4|2048|0|omap|omap/boot/pandaboard|
+odroid-c2|armv8/amlogic/odroid-c2|microSD or eMMC via adapter|odroid-c2|ext4-legacy|2048|0|fuse||
+raspberry-pi-3|armv8/broadcom/raspberry-pi-3|microSD|rpi-armv7|fat|2048|1024|pi||
+raspberry-pi|armv6/raspberry-pi|microSD|rpi|fat|2048|100|pi||Legacy ARMv6 profile. Supply an existing Arch Linux ARM archive in the cache.
