@@ -37,7 +37,7 @@ add_boot_fstab() {
 }
 
 install_boot() {
-    local source=$cache/$boot_path size
+    local source=$cache/$boot_path size kernel_size dtb
     case "$hook" in
         none|espressobin) ;;
         sunxi)
@@ -92,6 +92,26 @@ install_boot() {
         imx-emmc) flash_at "$source/u-boot.imx" 1024 ;;
         usb-armory) flash_at "$root/boot/$boot_path" 1024 ;;
         copy) copy_boot_partition copy ;;
+        versatile)
+            copy_boot_partition move
+            add_boot_fstab /dev/mmcblk0p1
+            ;;
+        juno)
+            copy_boot_partition move
+            add_boot_fstab /dev/sda1
+            case "${variant:-r0}" in
+                r0) dtb=juno.dtb ;;
+                r1|r2) dtb=juno-$variant.dtb ;;
+            esac
+            printf 'Image dtb=dtbs\\arm\\%s console=ttyAMA0,115200n8 root=/dev/sda2 rw rootwait\r\n' \
+                "$dtb" > "$boot/startup.nsh"
+            ;;
+        chromeos)
+            wait_for_partition "$first_partition"
+            kernel_size=$(stat -c %s -- "$root/boot/vmlinux.kpart")
+            (( kernel_size > 0 && kernel_size <= boot_size * 1048576 )) || die 'ChromeOS kernel does not fit its partition.'
+            dd if="$root/boot/vmlinux.kpart" of="$first_partition" bs=1M conv=notrunc,fsync status=none
+            ;;
         *) die "Unknown boot setup $hook" ;;
     esac
 }
