@@ -1,4 +1,6 @@
 # Select a platform and its archive and boot assets.
+# Catalog fields: ID, URL path, media, image flavor, layout, first sector,
+# boot size in MiB, boot setup, boot asset path or filename, board-side notes.
 
 choose_board() {
     local id
@@ -6,7 +8,7 @@ choose_board() {
     [[ -n $board ]] || die 'Specify a board with -m or use --list.'
     while IFS='|' read -r id page medium flavor layout start boot_size hook boot_path note; do
         if [[ $id = "$board" ]]; then break; fi
-    done < "$script_dir/platforms.tsv"
+    done < "$script_dir/platforms.psv"
     [[ $id = "$board" ]] || die "Unknown board $board. See --list."
 
     case "$board:${variant}" in
