@@ -1,89 +1,39 @@
-## `archlinuxarm-installer`
-### Universal, automatic installer for `ArchLinux ARM`
+# archlinuxarm-installer
 
-`archlinuxARM-installer` is the tool to install `ArchLinuxARM` automatically 
-on supported devices.  It was designed primarily to assist with the 
-installation of `ARM clusters`.  
+Prepare Arch Linux ARM boot media from a Linux host. The installer covers all 61 entries in the Arch Linux ARM platform catalog, including Generic AArch64. https://archlinuxarm.org/platforms
 
-### Primary Features:
-- Multiple instances of `archlinuxARM-installer` installing to multiple block devices with different board models are supported.
-- If a file does not exist in image directory, the tool will download it *automatically* for you.
+## Usage
 
-### Planned Features:
-- Progress bar instead of boring logs.  
-- Security improvements whenever sudo is involved.  
-- Data validation to avoid oopsie moments like dd the root disk.
-- Support the remaining board in res/
+Run the script from the checkout. It uses Bash, GNU coreutils, util-linux, e2fsprogs, bsdtar and wget. FAT-based profiles also use dosfstools.
 
-### Why Bash?
-Bash isn't the brightest choice for this kind of programming. But this tool involves calling (the syscalls underneath of) fdisk & dd that don't really have any binding in any languages except for C. So Bash is the fastest way here.  
-There is pyparted from RedHat. But it's ~3000 commits, 3 languages Python/C/C++, >10 years old without a single line of documentations or up-to-date comments.  
-
-
-### DISCLAIMER: 
-- BE **EXTRA CAREFUL** WHEN SPECIFIYING BLOCK DEVICE.
-- SPECIFIYING THE WRONG BLOCK DEVICE SUCH AS YOUR LAPTOP'S ROOT DISK WILL BE **DISASTROUS**.
-- **BE CAREFUL**.
-- WHY DON'T I JUST BLOCK `/dev/sda`? Well, `systemd`.
-
-
-### Usage: `archlinuxARM-installer` [OPTION]  
-- This tool requires sudo to root privileges.  
-- An image directory is supposed to looks exactly like http://os.archlinuxarm.org/os/ in order to be recognized. Just download any images you need and keep the same directory hierarchy.  
-- To download and keep directory hierarchy, you can use this wget command like below
-```
-$     wget -q -xnH --cut-dirs=1 --show-progress --progress=bar \
-        http://sg.mirror.archlinuxarm.org/os/sunxi/boot/cubieboard2/u-boot-sunxi-with-spl.bin\
-        -P "${img_path}"
-```  
-
-### Options:
- `-h`      print out this help message  
- `-l`      select log level (debug, info, warning, error)  
- `-d`      path to ArchLinuxARM image directory  
- `-b`      path to block device to be installed (/dev/sdX)  
- `-m`      board model name  
-
-### Example:
-```
-$ sudo ./src/archlinuxARM-installer -d /home/stk/dwnl/imgs/ -b /dev/sdb -m odroid_xu4
+```bash
+./src/archlinuxarm-installer --list
+./src/archlinuxarm-installer --describe raspberry-pi-4 --variant aarch64
+sudo ./src/archlinuxarm-installer -m raspberry-pi-4 --variant aarch64 -b /dev/sdX -d ./images
 ```
 
-### Supported devices:  
+**The install erases the whole device passed to `-b`.** Use `lsblk` to identify the unmounted target. Pass the device itself, such as `/dev/sdb` or `/dev/mmcblk0`. Both hyphenated and underscored board IDs work.
 
-&nbsp;**notes**:  
-*Device names are taken from their ArchLinuxARM.org page URL, with "-" replaced by "_"*  
-*Please feel free to send PR or feature request for new board support*  
+The installer keeps downloaded archives and boot files under `-d`. It accepts existing files in the same directory structure as the upstream `os` directory. Set `ARCHLINUXARM_MIRROR` to an alternate mirror's `os` URL if needed. The default is https://ca.us.mirror.archlinuxarm.org/os
 
-- a10_olinuxino_lime  
-- a20_olinuxino_lime  
-- a20_olinuxino_lime2  
-- a20_olinuxino_micro  
-- beagleboard  
-- beagleboard_xm  
-- beaglebone  
-- beaglebone_black  
-- beaglebone_black_wireless  
-- beaglebone_green  
-- beaglebone_green_wireless  
-- clearfog  
-- cubieboard  
-- cubieboard_2  
-- cubietruck  
-- cubox_i  
-- odroid_c1  
-- odroid_c2  
-- odroid_hc1  
-- odroid_hc2  
-- odroid_u2  
-- odroid_u3  
-- odroid_x  
-- odroid_x2  
-- odroid_xu  
-- odroid_xu3  
-- odroid_xu4  
-- pandaboard  
-- pcduino3  
-- raspberry_pi  
-- raspberry_pi_2  
-- raspberry_pi_3  
+| Platform | Option |
+| --- | --- |
+| Raspberry Pi 3, 4 and Zero 2 | `--variant armv7` (default) or `--variant aarch64` |
+| ASUS Chromebit CS10, ASUS Chromebook Flip C100P and Hisense Chromebook C11 | `--variant vendor` (default) or `--variant mainline` |
+| Juno | `--variant r0` (default), `r1` or `r2` |
+| ClearFog | `--clearfog-slots pp\|ps\|sp\|ss` selects PCIe (`p`) or mSATA (`s`) for each slot. The default is `pp`. |
+
+## Media and on-board setup
+
+Use `--describe BOARD` to see the required media, selected archive, partition layout and upstream setup instructions.
+
+- Juno and ASUS Chromebit CS10 use USB. Hobbitboard uses eMMC after the vendor's serial download procedure exposes it as USB storage. Where a platform uses full-size SD, use an SD card or a microSD card with an SD adapter.
+- ChromeOS devices need Developer Mode and external boot enabled on the device. For other boards that need firmware configuration, boot switches or a serial console, follow the linked board guide.
+- DragonBoard 410c needs its bootloader in onboard eMMC. To flash it while preparing the card, connect the board in fastboot mode and add `--flash-fastboot SERIAL`. This invokes the upstream `flashall` script and rewrites the board's eMMC. It requires the host's `fastboot` command.
+- For Generic AArch64, supply an empty, mounted target with `-m generic -d ./images --root-directory /path/to/mountpoint`. Configure the board's bootloader for the extracted kernel and device tree. https://archlinuxarm.org/platforms/armv8/generic
+
+The published CuBox-i and ESPRESSObin archives lack a complete root filesystem. The installer uses a complete board archive from the cache when available. Otherwise, it pairs the official generic archive with the upstream board's U-Boot files. The ESPRESSObin fallback configures DHCP on WAN. Set up LAN bridging separately if needed. https://ca.us.mirror.archlinuxarm.org/os/
+
+The original Raspberry Pi remains available as `raspberry_pi` for existing local copies of `ArchLinuxARM-rpi-latest.tar.gz`. Arch Linux ARM discontinued ARMv6 releases in 2022. https://archlinuxarm.org/about
+
+After first boot, initialize the Arch Linux ARM package signing keyring with `pacman-key --init` and `pacman-key --populate archlinuxarm` as root. https://archlinuxarm.org/about/package-signing
