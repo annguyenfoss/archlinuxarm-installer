@@ -46,7 +46,24 @@ install_extlinux() {
 install_boot() {
     local source=$cache/$boot_path size kernel_size dtb
     case "$hook" in
-        none|espressobin) ;;
+        none) ;;
+        espressobin)
+            if [[ -n $boot_package ]]; then
+                # The generic initramfs has no legacy U-Boot wrapper.
+                sed -i -e 's#^ramdisk_addr=.*#ramdisk_addr=0x08000000#' \
+                    -e 's#^ramdisk_name=.*#ramdisk_name=/boot/initramfs-linux.img#' \
+                    -e 's#\$ramdisk_addr \$fdt_addr#\$ramdisk_addr:\$filesize \$fdt_addr#' \
+                    "$root/boot/uEnv.txt"
+                mkdir -p -- "$root/etc/systemd/network"
+                cat > "$root/etc/systemd/network/10-espressobin-wan.network" <<'WAN'
+[Match]
+Name=wan
+
+[Network]
+DHCP=yes
+WAN
+            fi
+            ;;
         sunxi)
             flash_at "${source}/u-boot-sunxi-with-spl.bin" 8192
             install_boot_file "$boot_path/boot.scr" boot.scr

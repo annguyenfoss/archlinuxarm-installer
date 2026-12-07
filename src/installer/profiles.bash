@@ -66,7 +66,12 @@ choose_board() {
             fallback_package=armv7h/alarm/uboot-cubox-i-2017.01-1-armv7h.pkg.tar.xz
             fallback_kernel_files=(boot/zImage boot/dtbs/imx6q-cubox-i.dtb boot/dtbs/imx6dl-cubox-i.dtb)
             ;;
-        espressobin) archive_files=(boot/uEnv.txt) ;;
+        espressobin)
+            archive_files=(boot/uEnv.txt)
+            fallback_archive=ArchLinuxARM-aarch64-latest.tar.gz
+            fallback_package=aarch64/alarm/uboot-espressobin-1.0-1-aarch64.pkg.tar.xz
+            fallback_kernel_files=(boot/Image boot/initramfs-linux.img boot/dtbs/marvell/armada-3720-espressobin.dtb)
+            ;;
         am33x) archive_files=(boot/MLO boot/u-boot.img) ;;
         usb-armory) archive_files=("boot/$boot_path") ;;
         chromeos) archive_files=(boot/vmlinux.kpart) ;;
