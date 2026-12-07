@@ -12,7 +12,7 @@ raspberry-pi-2|armv7/broadcom/raspberry-pi-2|microSD|rpi-armv7|fat|2048|1024|pi|
 cubox-i|armv7/freescale/cubox-i|microSD|imx6-cubox|ext4|2048|0|cubox||
 hobbitboard|armv7/freescale/hobbitboard|eMMC exposed via USB|armv7|ext4-legacy|2048|0|imx-emmc|imx6/boot/hobbitboard|Before installation, use the upstream serial download procedure to expose eMMC as a USB disk. After installation, set the jumpers to eMMC boot.
 nitrogen6x|armv7/freescale/nitrogen6x|microSD, USB or SATA|armv7|ext4|2048|0|boundary|imx6/boot/boundary|Use the board guide to update the SPI U-Boot if needed. The Nitrogen6X guide applies to the quad-core 1 GB model.
-sabre-lite|armv7/freescale/sabre-lite|microSD, USB or SATA|armv7|ext4|2048|0|boundary|imx6/boot/boundary|Use the board guide to update the SPI U-Boot if needed. The Nitrogen6X guide applies to the quad-core 1 GB model.
+sabre-lite|armv7/freescale/sabre-lite|microSD, USB or SATA|armv7|ext4|2048|0|boundary|imx6/boot/boundary|Use the board guide to update the SPI U-Boot if needed.
 udoo|armv7/freescale/udoo|microSD|armv7|ext4|8192|0|udoo|imx6/boot/udoo|
 usb-armory|armv7/freescale/usb-armory|microSD|usbarmory|ext4|2048|0|usb-armory|u-boot.imx|
 usb-armory-mk-ii|armv7/freescale/usb-armory-mk-ii|microSD|usbarmory-mkii|ext4|2048|0|usb-armory|u-boot-dtb.imx|Set the boot switch to uSD.
