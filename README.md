@@ -37,3 +37,7 @@ The published CuBox-i and ESPRESSObin archives lack a complete root filesystem. 
 The original Raspberry Pi remains available as `raspberry_pi` for existing local copies of `ArchLinuxARM-rpi-latest.tar.gz`. Arch Linux ARM discontinued ARMv6 releases in 2022. https://archlinuxarm.org/about
 
 After first boot, initialize the Arch Linux ARM package signing keyring with `pacman-key --init` and `pacman-key --populate archlinuxarm` as root. https://archlinuxarm.org/about/package-signing
+
+## Tests
+
+Run `bash tests/smoke.bash` to check profile resolution and partition tables using temporary image files.
