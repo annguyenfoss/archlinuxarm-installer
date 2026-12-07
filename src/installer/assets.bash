@@ -9,6 +9,7 @@ fetch() {
     wget --no-verbose --output-document="$download_temp" -- "${base%/}/$file" ||
         die "Could not download $file. Check the mirror or supply it in $cache."
     [[ -s $download_temp ]] || die "Empty download for $file."
+    chmod +r -- "$download_temp"
     # Publish one complete download even if another installation fetched it first.
     if ! ln -T -- "$download_temp" "$destination" 2>/dev/null; then
         [[ -s $destination ]] || mv -T -- "$download_temp" "$destination"
