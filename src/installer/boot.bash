@@ -1,0 +1,88 @@
+# Boot files and raw bootloader placement.
+
+flash_at() {
+    local file=$1 offset=$2 limit=${3:-$((start * 512))} size
+    size=$(stat -c %s -- "$file")
+    (( size > 0 && offset + size <= limit )) || die "Boot file $file does not fit at byte $offset."
+    dd if="$file" of="$disk" bs=1M oflag=seek_bytes seek="$offset" conv=notrunc,fsync status=none
+}
+
+flash_omap() {
+    flash_at "$1/MLO" 131072 262144
+    flash_at "$1/u-boot.img" 393216 1179648
+}
+
+install_boot_file() {
+    local target=$root/boot/$2
+    mkdir -p -- "${target%/*}"
+    cp -- "$cache/$1" "$target"
+}
+
+copy_boot_partition() {
+    local mode=$1
+    local -a files
+    shopt -s nullglob
+    files=("$root"/boot/*)
+    shopt -u nullglob
+    (( ${#files[@]} )) || die "$archive contains no boot files."
+    cp -R -- "${files[@]}" "$boot/"
+    if [[ $mode = move ]]; then rm -r -- "${files[@]}"; fi
+}
+
+add_boot_fstab() {
+    local entry=$1
+    if ! awk '$1 !~ /^#/ && $2 == "/boot" { found=1 } END { exit !found }' "$root/etc/fstab"; then
+        printf '\n%s /boot vfat defaults 0 0\n' "$entry" >> "$root/etc/fstab"
+    fi
+}
+
+install_boot() {
+    local source=$cache/$boot_path size
+    case "$hook" in
+        none|espressobin) ;;
+        sunxi)
+            flash_at "${source}/u-boot-sunxi-with-spl.bin" 8192
+            install_boot_file "$boot_path/boot.scr" boot.scr
+            ;;
+        fuse)
+            (cd -- "$root/boot" && /bin/bash -e ./sd_fusing.sh "$disk")
+            ;;
+        clearfog)
+            # The upstream fusing script selects one of four binaries interactively.
+            flash_at "$root/boot/u-boot-clearfog.$clearfog_slots.mmc" 512 983040
+            flash_at "$root/boot/clearfog.env" 983040
+            ;;
+        cubox)
+            flash_at "$root/boot/SPL" 1024 70656
+            flash_at "$root/boot/u-boot.img" 70656
+            ;;
+        pi)
+            copy_boot_partition move
+            if [[ $flavor = rpi-aarch64 && $board != raspberry-pi-3 ]]; then
+                sed -i 's/mmcblk0/mmcblk1/g' "$root/etc/fstab"
+            fi
+            ;;
+        beagleboard)
+            # OMAP ROM expects MLO early in the FAT root directory.
+            cp -- "$source/MLO" "$boot/MLO"
+            copy_boot_partition move
+            cp -- "$source/MLO" "$boot/MLO"
+            cp -- "$source/u-boot.img" "$boot/u-boot.img"
+            add_boot_fstab /dev/mmcblk0p1
+            ;;
+        am33x) flash_omap "$root/boot" ;;
+        omap)
+            flash_omap "$source"
+            install_boot_file "$boot_path/boot.scr" boot.scr
+            ;;
+        xuboot)
+            size=$(stat -c %s -- "$source/xuboot.img")
+            (( size > 512 && size <= start * 512 )) ||
+                die 'ODROID-XU boot image exceeds the reserved boot area.'
+            # The upstream image's empty first sector would erase our MBR.
+            dd if="$source/xuboot.img" of="$disk" bs=512 skip=1 seek=1 conv=notrunc,fsync status=none
+            copy_boot_partition copy
+            ;;
+        *) die "Unknown boot setup $hook" ;;
+    esac
+}
