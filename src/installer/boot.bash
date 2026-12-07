@@ -36,6 +36,13 @@ add_boot_fstab() {
     fi
 }
 
+install_extlinux() {
+    local uuid
+    uuid=$(blkid -s PARTUUID -o value "$root_partition")
+    install_boot_file "$boot_path/extlinux.conf" extlinux/extlinux.conf
+    sed -i -E "s#root=/dev/mmcblk[0-9]+p1#root=PARTUUID=$uuid#" "$root/boot/extlinux/extlinux.conf"
+}
+
 install_boot() {
     local source=$cache/$boot_path size kernel_size dtb
     case "$hook" in
@@ -111,6 +118,32 @@ install_boot() {
             kernel_size=$(stat -c %s -- "$root/boot/vmlinux.kpart")
             (( kernel_size > 0 && kernel_size <= boot_size * 1048576 )) || die 'ChromeOS kernel does not fit its partition.'
             dd if="$root/boot/vmlinux.kpart" of="$first_partition" bs=1M conv=notrunc,fsync status=none
+            ;;
+        odroid-n2)
+            size=$(stat -c %s -- "$source/u-boot.bin.sd.bin")
+            (( size > 512 && size <= start * 512 )) ||
+                die 'ODROID-N2 boot image exceeds the reserved boot area.'
+            dd if="$source/u-boot.bin.sd.bin" of="$disk" bs=512 skip=1 seek=1 conv=notrunc,fsync status=none
+            dd if="$source/u-boot.bin.sd.bin" of="$disk" bs=440 count=1 conv=notrunc,fsync status=none
+            install_extlinux
+            ;;
+        odroid-m1)
+            flash_at "$source/u-boot-rockchip.bin" 32768
+            install_extlinux
+            ;;
+        rock64)
+            flash_at "$source/rksd_loader.img" 32768 8388608
+            flash_at "$source/u-boot.itb" 8388608
+            install_boot_file "$boot_path/boot.scr" boot.scr
+            ;;
+        macchiatobin)
+            flash_at "$source/flash-image.bin" 2097152
+            install_boot_file "$boot_path/boot.scr" boot.scr
+            ;;
+        dragonboard)
+            if [[ -n $fastboot_serial ]]; then
+                (cd -- "$root/boot" && ANDROID_SERIAL="$fastboot_serial" /bin/sh -e ./flashall)
+            fi
             ;;
         *) die "Unknown boot setup $hook" ;;
     esac
