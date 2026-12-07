@@ -7,8 +7,17 @@ cubieboard-2|armv7/allwinner/cubieboard-2|microSD|armv7|ext4|2048|0|sunxi|sunxi/
 cubietruck|armv7/allwinner/cubietruck|microSD|armv7|ext4|2048|0|sunxi|sunxi/boot/cubietruck|
 pcduino3|armv7/allwinner/pcduino3|microSD|armv7|ext4|2048|0|sunxi|sunxi/boot/pcduino3|
 odroid-c1|armv7/amlogic/odroid-c1|microSD or eMMC via adapter|odroid-c1|ext4-legacy|2048|0|fuse||
+versatile-express|armv7/arm/versatile-express|SD|armv7|esp|2048|512|versatile||Follow the firmware and UEFI setup on the board, including the CoreTile-specific device tree.
 raspberry-pi-2|armv7/broadcom/raspberry-pi-2|microSD|rpi-armv7|fat|2048|1024|pi||
 cubox-i|armv7/freescale/cubox-i|microSD|imx6-cubox|ext4|2048|0|cubox||
+hobbitboard|armv7/freescale/hobbitboard|eMMC exposed via USB|armv7|ext4-legacy|2048|0|imx-emmc|imx6/boot/hobbitboard|Before installation, use the upstream serial download procedure to expose eMMC as a USB disk. After installation, set the jumpers to eMMC boot.
+nitrogen6x|armv7/freescale/nitrogen6x|microSD, USB or SATA|armv7|ext4|2048|0|boundary|imx6/boot/boundary|Use the board guide to update the SPI U-Boot if needed. The Nitrogen6X guide applies to the quad-core 1 GB model.
+sabre-lite|armv7/freescale/sabre-lite|microSD, USB or SATA|armv7|ext4|2048|0|boundary|imx6/boot/boundary|Use the board guide to update the SPI U-Boot if needed. The Nitrogen6X guide applies to the quad-core 1 GB model.
+udoo|armv7/freescale/udoo|microSD|armv7|ext4|8192|0|udoo|imx6/boot/udoo|
+usb-armory|armv7/freescale/usb-armory|microSD|usbarmory|ext4|2048|0|usb-armory|u-boot.imx|
+usb-armory-mk-ii|armv7/freescale/usb-armory-mk-ii|microSD|usbarmory-mkii|ext4|2048|0|usb-armory|u-boot-dtb.imx|Set the boot switch to uSD.
+utilite|armv7/freescale/utilite|microSD|utilite|fat|2048|100|copy||At the U-Boot serial console, set kernel to uImage and save the environment.
+wandboard|armv7/freescale/wandboard|microSD|armv7|ext4|8192|0|wandboard|imx6/boot/wandboard|Insert the card in the slot on the Wandboard module.
 clearfog|armv7/marvell/clearfog|microSD|clearfog|ext4-legacy|2048|0|clearfog||
 odroid-hc1|armv7/samsung/odroid-hc1|microSD|odroid-xu3|ext4|4096|0|fuse||
 odroid-hc2|armv7/samsung/odroid-hc2|microSD|odroid-xu3|ext4|4096|0|fuse||
@@ -26,7 +35,9 @@ beaglebone-black|armv7/ti/beaglebone-black|microSD|am33x|ext4|2048|0|am33x||Hold
 beaglebone-black-wireless|armv7/ti/beaglebone-black-wireless|microSD|am33x|ext4|2048|0|am33x||Hold the SD boot button while applying power as directed on the board page.
 beaglebone-green|armv7/ti/beaglebone-green|microSD|am33x|ext4|2048|0|am33x||Hold the SD boot button while applying power as directed on the board page.
 beaglebone-green-wireless|armv7/ti/beaglebone-green-wireless|microSD|am33x|ext4|2048|0|am33x||Hold the SD boot button while applying power as directed on the board page.
+chiliboard|armv7/ti/chiliboard|microSD|chiliboard|ext4-legacy|2048|0|am33x||
 pandaboard|armv7/ti/pandaboard|SD|armv7|ext4|2048|0|omap|omap/boot/pandaboard|
+zedboard|armv7/xilinx/zedboard|SD|zedboard|fat|8192|50|copy||Set the ZedBoard boot-mode jumpers and configure sdboot at the U-Boot console using the board guide.
 odroid-c2|armv8/amlogic/odroid-c2|microSD or eMMC via adapter|odroid-c2|ext4-legacy|2048|0|fuse||
 raspberry-pi-3|armv8/broadcom/raspberry-pi-3|microSD|rpi-armv7|fat|2048|1024|pi||
 raspberry-pi|armv6/raspberry-pi|microSD|rpi|fat|2048|100|pi||Legacy ARMv6 profile. Supply an existing Arch Linux ARM archive in the cache.
