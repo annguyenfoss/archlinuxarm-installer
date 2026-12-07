@@ -43,6 +43,8 @@ choose_board() {
     if [[ $board = raspberry-pi ]]; then url=https://archlinuxarm.org/about; fi
     extras=()
     archive_files=()
+    fallback_archive=
+    boot_package=
     case "$hook" in
         sunxi) extras=("$boot_path/u-boot-sunxi-with-spl.bin" "$boot_path/boot.scr") ;;
         omap) extras=("$boot_path/MLO" "$boot_path/u-boot.img" "$boot_path/boot.scr") ;;
@@ -58,7 +60,12 @@ choose_board() {
         xuboot) extras=("$boot_path/xuboot.img") ;;
         fuse) archive_files=(boot/sd_fusing.sh) ;;
         clearfog) archive_files=("boot/u-boot-clearfog.$clearfog_slots.mmc" boot/clearfog.env) ;;
-        cubox) archive_files=(boot/SPL boot/u-boot.img) ;;
+        cubox)
+            archive_files=(boot/SPL boot/u-boot.img boot/boot.scr)
+            fallback_archive=ArchLinuxARM-armv7-latest.tar.gz
+            fallback_package=armv7h/alarm/uboot-cubox-i-2017.01-1-armv7h.pkg.tar.xz
+            fallback_kernel_files=(boot/zImage boot/dtbs/imx6q-cubox-i.dtb boot/dtbs/imx6dl-cubox-i.dtb)
+            ;;
         espressobin) archive_files=(boot/uEnv.txt) ;;
         am33x) archive_files=(boot/MLO boot/u-boot.img) ;;
         usb-armory) archive_files=("boot/$boot_path") ;;
@@ -70,6 +77,7 @@ choose_board() {
 describe_board() {
     printf '%s\n' "$board" "$url"
     printf 'Media: %s\nArchive: %s\n' "$medium" "$archive"
+    if [[ -n $fallback_archive ]]; then printf 'Fallback: %s with %s\n' "$fallback_archive" "${fallback_package##*/}"; fi
     if [[ $layout = directory ]]; then
         printf 'Extract to the specified mountpoint. Provide boot firmware and configuration for your hardware.\n'
     else

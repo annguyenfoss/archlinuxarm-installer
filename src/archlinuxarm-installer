@@ -123,8 +123,7 @@ main() {
     mkdir -p -- "$cache"
     prepare_assets
     if [[ $layout != directory ]]; then format_disk; fi
-    log INFO "Extracting $archive"
-    bsdtar -xpf "$cache/$archive" -C "$root"
+    extract_rootfs
     install_boot
     sync
     if [[ -n $boot_mounted ]]; then umount -- "$boot"; boot_mounted=; fi
